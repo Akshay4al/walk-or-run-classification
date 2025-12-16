@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Walk vs Run Prediction</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            background: white;
+            width: 420px;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 2px solid #e0e0e0;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 6px rgba(102, 126, 234, 0.6);
+            outline: none;
+        }
+
+        .acc { background: #eef2ff; }
+        .gyro { background: #f0fff4; }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+            text-align: center;
+            animation: pop 0.5s ease-in-out;
+        }
+
+        .walk {
+            background: #e6fffa;
+            color: #065f46;
+        }
+
+        .run {
+            background: #fff5f5;
+            color: #7f1d1d;
+        }
+
+        .inputs-summary {
+            margin-top: 15px;
+            font-size: 14px;
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); }
+            100% { transform: scale(1); }
+        }
+
+        footer {
+            margin-top: 20px;
+            font-size: 12px;
+            text-align: center;
+            color: #888;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚶 Walk vs 🏃 Run Prediction</h2>
+
+    <form action="/predict" method="post">
+        <input class="acc" type="text" name="x_acc" placeholder="X Acceleration" value="{{ x_acc or '' }}" required>
+        <input class="acc" type="text" name="y_acc" placeholder="Y Acceleration" value="{{ y_acc or '' }}" required>
+        <input class="acc" type="text" name="z_acc" placeholder="Z Acceleration" value="{{ z_acc or '' }}" required>
+
+        <input class="gyro" type="text" name="x_gyro" placeholder="X Gyroscope" value="{{ x_gyro or '' }}" required>
+        <input class="gyro" type="text" name="y_gyro" placeholder="Y Gyroscope" value="{{ y_gyro or '' }}" required>
+        <input class="gyro" type="text" name="z_gyro" placeholder="Z Gyroscope" value="{{ z_gyro or '' }}" required>
+
+        <button type="submit">Predict Activity</button>
+    </form>
+
+    {% if prediction %}
+        <div class="result {% if 'RUN' in prediction %}run{% else %}walk{% endif %}">
+            Prediction: {{ prediction }}
+        </div>
+
+        <div class="inputs-summary">
+            <b>Entered Sensor Values:</b><br>
+            X Acceleration: {{ x_acc }}<br>
+            Y Acceleration: {{ y_acc }}<br>
+            Z Acceleration: {{ z_acc }}<br>
+            X Gyroscope: {{ x_gyro }}<br>
+            Y Gyroscope: {{ y_gyro }}<br>
+            Z Gyroscope: {{ z_gyro }}
+        </div>
+    {% endif %}
+
+    <footer>
+        ML Model Deployment using Flask
+    </footer>
+</div>
+
+</body>
+</html>
